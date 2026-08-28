@@ -1,0 +1,243 @@
+<!DOCTYPE html><html class="dark" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Surpass | Access Your Performance</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&amp;family=Inter:wght@100..900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed": "#161e00",
+                        "secondary-fixed": "#e4e2e1",
+                        "inverse-primary": "#506600",
+                        "surface-tint": "#abd600",
+                        "surface-variant": "#353534",
+                        "surface": "#131313",
+                        "background": "#131313",
+                        "primary": "#ffffff",
+                        "outline-variant": "#444933",
+                        "secondary": "#c8c6c5",
+                        "on-error": "#690005",
+                        "on-secondary-container": "#b7b5b4",
+                        "surface-container-high": "#2a2a2a",
+                        "primary-container": "#c3f400",
+                        "on-surface": "#e5e2e1",
+                        "surface-container-low": "#1c1b1b",
+                        "inverse-on-surface": "#313030",
+                        "on-tertiary": "#303030",
+                        "primary-fixed": "#c3f400",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-primary-container": "#556d00",
+                        "tertiary-fixed": "#e4e2e1",
+                        "on-primary-fixed-variant": "#3c4d00",
+                        "surface-container": "#201f1f",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "on-surface-variant": "#c4c9ac",
+                        "secondary-container": "#474746",
+                        "error-container": "#93000a",
+                        "on-secondary": "#303030",
+                        "on-primary": "#283500",
+                        "on-secondary-fixed-variant": "#474746",
+                        "outline": "#8e9379",
+                        "tertiary": "#ffffff",
+                        "tertiary-container": "#e4e2e1",
+                        "surface-container-highest": "#353534",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#474747",
+                        "primary-fixed-dim": "#abd600",
+                        "error": "#ffb4ab",
+                        "surface-bright": "#393939",
+                        "on-tertiary-container": "#656464",
+                        "inverse-surface": "#e5e2e1",
+                        "surface-dim": "#131313",
+                        "on-tertiary-fixed": "#1b1c1c",
+                        "tertiary-fixed-dim": "#c8c6c6",
+                        "on-background": "#e5e2e1",
+                        "on-secondary-fixed": "#1b1c1c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "8px",
+                        "lg": "8px",
+                        "xl": "12px",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "20px",
+                        "gutter": "16px",
+                        "base": "4px",
+                        "margin-desktop": "48px",
+                        "md": "24px",
+                        "xs": "8px",
+                        "lg": "40px",
+                        "xl": "64px",
+                        "sm": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Montserrat"],
+                        "headline-md": ["Montserrat"],
+                        "body-md": ["Inter"],
+                        "display-lg-mobile": ["Montserrat"],
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "label-bold": ["Inter"],
+                        "display-lg": ["Montserrat"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "display-lg-mobile": ["36px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "label-bold": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "display-lg": ["48px", { "lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "800" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #121212;
+            color: #e5e2e1;
+            overflow-x: hidden;
+        }
+        .segmented-control-active {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .neon-glow {
+            box-shadow: 0 0 15px rgba(204, 255, 0, 0.2);
+        }
+        .form-input-focus:focus-within {
+            border-color: #c3f400;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+<!-- Background Atmospheric Effect -->
+<div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+
+</div>
+<!-- Main Content Canvas -->
+<main class="relative z-10 flex flex-col flex-grow px-margin-mobile pt-16 pb-12 w-full max-w-md mx-auto">
+<!-- Header Section -->
+<header class="mb-12">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary-fixed text-4xl" data-icon="bolt">bolt</span>
+<h1 class="font-display-lg-mobile text-display-lg-mobile italic tracking-tighter text-primary-fixed uppercase">Surpass</h1>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-2">Surpass Your Limits</h2>
+<p class="font-body-md text-body-md text-secondary opacity-70">Your AI Coach Awaits</p>
+</header>
+<!-- Form Container -->
+<div class="flex-grow flex flex-col gap-8">
+<!-- Segmented Control -->
+<div class="relative flex p-1 bg-surface-container-low rounded-xl w-full border border-surface-container-highest">
+<div class="absolute inset-y-1 left-1 w-[calc(50%-4px)] bg-primary-fixed rounded-lg transition-all duration-300 ease-out" id="tab-indicator" style="transform: translateX(0px);"></div>
+<button class="relative z-10 flex-1 py-2 font-label-bold text-label-bold transition-colors duration-300 text-on-primary-fixed" id="btn-signin" onclick="switchTab('signin')">Sign In</button>
+<button class="relative z-10 flex-1 py-2 font-label-bold text-label-bold transition-colors duration-300 text-secondary" id="btn-signup" onclick="switchTab('signup')">Sign Up</button>
+</div>
+<!-- Login Fields -->
+<form class="space-y-4" id="login-form">
+<div class="group">
+<div class="flex items-center gap-3 bg-surface-container-low border border-surface-container-highest rounded-lg px-4 py-3.5 transition-all duration-200 form-input-focus group-hover:border-outline">
+<span class="material-symbols-outlined text-secondary opacity-60" data-icon="person">person</span>
+<input class="bg-transparent border-none p-0 flex-grow text-on-surface placeholder:text-secondary-fixed-dim focus:ring-0 font-body-md text-body-md" placeholder="Email address" type="email">
+</div>
+</div>
+<div class="group">
+<div class="flex items-center gap-3 bg-surface-container-low border border-surface-container-highest rounded-lg px-4 py-3.5 transition-all duration-200 form-input-focus group-hover:border-outline">
+<span class="material-symbols-outlined text-secondary opacity-60" data-icon="lock">lock</span>
+<input class="bg-transparent border-none p-0 flex-grow text-on-surface placeholder:text-secondary-fixed-dim focus:ring-0 font-body-md text-body-md" id="password-input" placeholder="Password" type="password">
+<button class="flex items-center justify-center p-1 text-secondary hover:text-primary-fixed transition-colors" onclick="togglePassword()" type="button">
+<span class="material-symbols-outlined" data-icon="visibility" id="visibility-icon">visibility</span>
+</button>
+</div>
+</div>
+<div class="flex justify-end pt-1">
+<a class="font-label-sm text-label-sm text-primary-fixed opacity-80 hover:opacity-100 transition-opacity" href="#">Forgot password?</a>
+</div>
+</form>
+<!-- Primary CTA -->
+<button class="w-full bg-primary-fixed text-on-primary-fixed font-headline-sm text-headline-sm py-4 rounded-full shadow-lg neon-glow active:scale-95 transition-transform duration-200 mt-2 uppercase tracking-wide">
+                Continue
+            </button>
+<!-- Divider -->
+<div class="flex items-center gap-4 py-4">
+<div class="h-px flex-grow bg-surface-container-highest"></div>
+<span class="font-label-sm text-label-sm text-secondary opacity-50 uppercase tracking-widest">Or continue with</span>
+<div class="h-px flex-grow bg-surface-container-highest"></div>
+</div>
+<!-- Social Auth Grid -->
+<div class="grid grid-cols-2 gap-4">
+<button class="flex items-center justify-center gap-3 bg-surface-container px-6 py-4 rounded-xl border border-surface-container-highest hover:bg-surface-container-high transition-colors active:scale-95">
+<svg class="w-5 h-5" viewBox="0 0 24 24">
+<path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#ffffff"></path>
+<path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#ffffff"></path>
+<path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#ffffff"></path>
+<path d="M12 5.38c1.62 0 3.06.56 4.21 1.66l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 12-4.53z" fill="#ffffff"></path>
+</svg>
+<span class="font-label-bold text-label-bold">Google</span>
+</button>
+<button class="flex items-center justify-center gap-3 bg-surface-container px-6 py-4 rounded-xl border border-surface-container-highest hover:bg-surface-container-high transition-colors active:scale-95">
+<svg class="w-5 h-5" fill="#ffffff" viewBox="0 0 24 24">
+<path d="M17.05 20.28c-.96.95-2.04 1.43-3.24 1.43-1.16 0-2.14-.4-2.94-1.21-.8-.81-1.78-1.21-2.94-1.21-1.2 0-2.28.48-3.24 1.43l-.3.29C2.7 19.33 1.84 17.5 1.84 14.78c0-3.6 1.88-5.4 5.64-5.4.92 0 1.83.21 2.73.63.9.42 1.54.63 1.93.63.43 0 1.07-.21 1.91-.63.84-.42 1.76-.63 2.76-.63 1.48 0 2.71.43 3.68 1.28-1.34 1.05-2.01 2.5-2.01 4.35 0 1.46.43 2.65 1.3 3.56.5.53 1.13.92 1.88 1.17-.4.99-.95 1.83-1.63 2.53l-.28.28zM12.03 8.35c-.02-1.36.47-2.6 1.46-3.71.99-1.11 2.22-1.66 3.68-1.66.02 1.34-.47 2.56-1.46 3.67-.99 1.11-2.21 1.7-3.68 1.7z"></path>
+</svg>
+<span class="font-label-bold text-label-bold">Apple</span>
+</button>
+</div>
+</div>
+<!-- Footer Visual Hint -->
+<footer class="mt-auto flex justify-center pt-8">
+<div class="flex flex-col items-center gap-2">
+<div class="h-1 w-12 bg-primary-fixed rounded-full opacity-20"></div>
+<p class="font-label-sm text-label-sm text-secondary opacity-40">Performance Excellence Since 2026</p>
+</div>
+</footer>
+</main>
+<script>
+        function switchTab(tab) {
+            const indicator = document.getElementById('tab-indicator');
+            const btnSignin = document.getElementById('btn-signin');
+            const btnSignup = document.getElementById('btn-signup');
+            
+            if (tab === 'signin') {
+                indicator.style.transform = 'translateX(0)';
+                btnSignin.classList.add('text-on-primary-fixed');
+                btnSignin.classList.remove('text-secondary');
+                btnSignup.classList.add('text-secondary');
+                btnSignup.classList.remove('text-on-primary-fixed');
+            } else {
+                indicator.style.transform = 'translateX(calc(100% + 8px))';
+                btnSignup.classList.add('text-on-primary-fixed');
+                btnSignup.classList.remove('text-secondary');
+                btnSignin.classList.add('text-secondary');
+                btnSignin.classList.remove('text-on-primary-fixed');
+            }
+        }
+
+        function togglePassword() {
+            const input = document.getElementById('password-input');
+            const icon = document.getElementById('visibility-icon');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.textContent = 'visibility_off';
+            } else {
+                input.type = 'password';
+                icon.textContent = 'visibility';
+            }
+        }
+    </script>
+
+
+</body></html>

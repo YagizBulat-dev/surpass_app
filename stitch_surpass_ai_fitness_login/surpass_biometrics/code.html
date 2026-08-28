@@ -1,0 +1,238 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>SURPASS | Onboarding</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&amp;family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed": "#161e00",
+                    "inverse-on-surface": "#313030",
+                    "error-container": "#93000a",
+                    "on-surface-variant": "#c4c9ac",
+                    "on-secondary-fixed": "#1b1c1c",
+                    "on-secondary-fixed-variant": "#474746",
+                    "surface-dim": "#131313",
+                    "on-surface": "#e5e2e1",
+                    "secondary": "#c8c6c5",
+                    "surface-container-highest": "#353534",
+                    "inverse-primary": "#506600",
+                    "surface": "#131313",
+                    "secondary-fixed": "#e4e2e1",
+                    "on-primary-container": "#556d00",
+                    "surface-variant": "#353534",
+                    "tertiary-fixed-dim": "#c8c6c6",
+                    "surface-tint": "#abd600",
+                    "tertiary-container": "#e4e2e1",
+                    "surface-container-lowest": "#0e0e0e",
+                    "on-secondary": "#303030",
+                    "on-tertiary-fixed-variant": "#474747",
+                    "on-primary": "#283500",
+                    "on-tertiary-fixed": "#1b1c1c",
+                    "secondary-fixed-dim": "#c8c6c5",
+                    "on-secondary-container": "#b7b5b4",
+                    "background": "#131313",
+                    "surface-container-low": "#1c1b1b",
+                    "on-tertiary-container": "#656464",
+                    "tertiary": "#ffffff",
+                    "outline-variant": "#444933",
+                    "on-primary-fixed-variant": "#3c4d00",
+                    "on-error-container": "#ffdad6",
+                    "primary-fixed": "#c3f400",
+                    "error": "#ffb4ab",
+                    "surface-bright": "#393939",
+                    "primary-fixed-dim": "#abd600",
+                    "outline": "#8e9379",
+                    "primary": "#ffffff",
+                    "on-background": "#e5e2e1",
+                    "secondary-container": "#474746",
+                    "surface-container-high": "#2a2a2a",
+                    "tertiary-fixed": "#e4e2e1",
+                    "on-error": "#690005",
+                    "inverse-surface": "#e5e2e1",
+                    "surface-container": "#201f1f",
+                    "on-tertiary": "#303030",
+                    "primary-container": "#c3f400"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sm": "16px",
+                    "base": "4px",
+                    "lg": "40px",
+                    "md": "24px",
+                    "gutter": "16px",
+                    "xs": "8px",
+                    "xl": "64px",
+                    "margin-desktop": "48px",
+                    "margin-mobile": "20px"
+            },
+            "fontFamily": {
+                    "label-bold": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "display-lg-mobile": ["Montserrat"],
+                    "display-lg": ["Montserrat"],
+                    "body-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-sm": ["Montserrat"],
+                    "headline-md": ["Montserrat"]
+            },
+            "fontSize": {
+                    "label-bold": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "display-lg": ["48px", {"lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #131313;
+            color: #e5e2e1;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .neon-glow {
+            box-shadow: 0 0 15px rgba(195, 244, 0, 0.3);
+        }
+        .input-focus-effect:focus-within {
+            border-color: #c3f400;
+        }
+        /* Custom number input hide arrows */
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+<!-- Top AppBar (From JSON Blueprint) -->
+<header class="fixed top-0 w-full z-50 bg-background dark:bg-background flex items-center justify-between px-margin-mobile h-16 w-full">
+<button class="material-symbols-outlined text-primary-fixed dark:text-primary-fixed hover:opacity-80 transition-opacity active:scale-95 transition-transform duration-150">
+            arrow_back
+        </button>
+<h1 class="font-headline-md text-headline-md font-extrabold tracking-tighter text-primary-fixed dark:text-primary-fixed uppercase">SURPASS</h1>
+<div class="w-10"></div> <!-- Spacer for centering -->
+</header>
+<main class="flex-grow pt-24 pb-32 px-margin-mobile max-w-md mx-auto w-full">
+<!-- Progress Section -->
+<section class="mb-lg">
+<div class="flex justify-between items-end mb-xs">
+<span class="font-label-bold text-label-bold text-primary-fixed">Step 1 of 3: Biometrics</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">33%</span>
+</div>
+<div class="h-1 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary-fixed w-1/3 transition-all duration-700 ease-out"></div>
+</div>
+</section>
+<!-- Header -->
+<header class="mb-lg">
+<h2 class="font-headline-md text-headline-md text-primary mb-xs">Tell Us About Yourself</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">This helps your AI Coach calculate your daily calories.</p>
+</header>
+<!-- Form Fields -->
+<form class="space-y-md" onsubmit="return false;">
+<!-- Gender Selection -->
+<div class="space-y-sm">
+<label class="font-label-bold text-label-bold text-on-surface uppercase tracking-widest">Gender</label>
+<div class="grid grid-cols-3 gap-xs">
+<button class="flex flex-col items-center justify-center py-md bg-surface-container-low border-2 border-primary-fixed neon-glow rounded-xl active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-primary-fixed mb-xs" style="font-variation-settings: 'FILL' 1;">male</span>
+<span class="font-label-bold text-label-bold text-primary-fixed">Male</span>
+</button>
+<button class="flex flex-col items-center justify-center py-md bg-surface-container-low border-2 border-surface-container-highest rounded-xl hover:border-outline-variant active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-on-surface-variant mb-xs">female</span>
+<span class="font-label-bold text-label-bold text-on-surface-variant">Female</span>
+</button>
+<button class="flex flex-col items-center justify-center py-md bg-surface-container-low border-2 border-surface-container-highest rounded-xl hover:border-outline-variant active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-on-surface-variant mb-xs">transgender</span>
+<span class="font-label-bold text-label-bold text-on-surface-variant">Other</span>
+</button>
+</div>
+</div>
+<!-- Age Input -->
+<div class="space-y-sm">
+<label class="font-label-bold text-label-bold text-on-surface uppercase tracking-widest" for="age">Age</label>
+<div class="bg-surface-container-low border-b-2 border-surface-container-highest input-focus-effect transition-colors px-md py-sm flex items-center">
+<input class="bg-transparent border-none focus:ring-0 w-full font-headline-md text-headline-md text-primary placeholder:text-surface-container-highest" id="age" placeholder="25" type="number">
+<span class="font-label-bold text-label-bold text-on-surface-variant ml-xs">years</span>
+</div>
+</div>
+<!-- Height & Weight Row -->
+<div class="grid grid-cols-2 gap-md">
+<div class="space-y-sm">
+<label class="font-label-bold text-label-bold text-on-surface uppercase tracking-widest" for="height">Height</label>
+<div class="bg-surface-container-low border-b-2 border-surface-container-highest input-focus-effect transition-colors px-md py-sm flex items-center">
+<input class="bg-transparent border-none focus:ring-0 w-full font-headline-md text-headline-md text-primary placeholder:text-surface-container-highest" id="height" placeholder="180" type="number">
+<span class="font-label-sm text-label-sm text-on-surface-variant ml-xs">cm</span>
+</div>
+</div>
+<div class="space-y-sm">
+<label class="font-label-bold text-label-bold text-on-surface uppercase tracking-widest" for="weight">Weight</label>
+<div class="bg-surface-container-low border-b-2 border-surface-container-highest input-focus-effect transition-colors px-md py-sm flex items-center">
+<input class="bg-transparent border-none focus:ring-0 w-full font-headline-md text-headline-md text-primary placeholder:text-surface-container-highest" id="weight" placeholder="85" type="number">
+<span class="font-label-sm text-label-sm text-on-surface-variant ml-xs">kg</span>
+</div>
+</div>
+</div>
+</form>
+<!-- Decorative Element: Atmospheric Background Shift -->
+<div class="fixed inset-0 pointer-events-none z-[-1] opacity-20">
+<div class="absolute top-1/4 -right-20 w-64 h-64 bg-primary-fixed blur-[120px] rounded-full"></div>
+<div class="absolute bottom-1/4 -left-20 w-80 h-80 bg-surface-container-highest blur-[100px] rounded-full"></div>
+</div>
+</main>
+<!-- Bottom Action Area -->
+<footer class="fixed bottom-0 left-0 w-full p-margin-mobile bg-gradient-to-t from-background to-transparent z-50">
+<button class="w-full bg-primary-fixed text-on-primary-fixed py-4 rounded-full flex items-center justify-center gap-xs font-label-bold text-label-bold uppercase tracking-widest active:scale-95 transition-all shadow-lg neon-glow">
+            Next Step
+            <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</footer>
+<script>
+        // Simple micro-interaction for gender selection
+        const genderButtons = document.querySelectorAll('button[type="button"]');
+        genderButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                genderButtons.forEach(b => {
+                    b.classList.remove('border-primary-fixed', 'neon-glow');
+                    b.classList.add('border-surface-container-highest');
+                    const icon = b.querySelector('.material-symbols-outlined');
+                    const label = b.querySelector('span:last-child');
+                    icon.style.fontVariationSettings = "'FILL' 0";
+                    icon.classList.remove('text-primary-fixed');
+                    icon.classList.add('text-on-surface-variant');
+                    label.classList.remove('text-primary-fixed');
+                    label.classList.add('text-on-surface-variant');
+                });
+                
+                btn.classList.add('border-primary-fixed', 'neon-glow');
+                btn.classList.remove('border-surface-container-highest');
+                const activeIcon = btn.querySelector('.material-symbols-outlined');
+                const activeLabel = btn.querySelector('span:last-child');
+                activeIcon.style.fontVariationSettings = "'FILL' 1";
+                activeIcon.classList.add('text-primary-fixed');
+                activeIcon.classList.remove('text-on-surface-variant');
+                activeLabel.classList.add('text-primary-fixed');
+                activeLabel.classList.remove('text-on-surface-variant');
+            });
+        });
+    </script>
+</body></html>

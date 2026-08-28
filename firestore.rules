@@ -1,0 +1,16 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // User profile and all subcollections — strict UID-based isolation
+    match /users/{uid}/{document=**} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // Username registry — read-only for auth checks, write via Admin SDK only
+    match /usernames/{username} {
+      allow read: if request.auth != null;
+      allow write: if false;
+    }
+  }
+}

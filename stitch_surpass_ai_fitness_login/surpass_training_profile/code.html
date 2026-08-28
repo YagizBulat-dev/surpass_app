@@ -1,0 +1,256 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&amp;family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glow-active {
+            box-shadow: 0 0 20px rgba(204, 255, 0, 0.15), inset 0 0 12px rgba(204, 255, 0, 0.05);
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            background: #c3f400;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(195, 244, 0, 0.5);
+        }
+        input[type="range"]::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            background: #c3f400;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(195, 244, 0, 0.5);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-fixed-dim": "#abd600",
+                      "background": "#131313",
+                      "on-secondary-fixed": "#1b1c1c",
+                      "error": "#ffb4ab",
+                      "on-tertiary-fixed-variant": "#474747",
+                      "secondary": "#c8c6c5",
+                      "outline": "#8e9379",
+                      "surface-container-highest": "#353534",
+                      "surface-container-high": "#2a2a2a",
+                      "on-tertiary-container": "#656464",
+                      "surface-tint": "#abd600",
+                      "on-primary-fixed-variant": "#3c4d00",
+                      "inverse-primary": "#506600",
+                      "on-primary-fixed": "#161e00",
+                      "tertiary-fixed-dim": "#c8c6c6",
+                      "on-tertiary-fixed": "#1b1c1c",
+                      "on-primary-container": "#556d00",
+                      "tertiary-fixed": "#e4e2e1",
+                      "surface-container": "#201f1f",
+                      "outline-variant": "#444933",
+                      "surface-bright": "#393939",
+                      "on-tertiary": "#303030",
+                      "inverse-on-surface": "#313030",
+                      "on-surface-variant": "#c4c9ac",
+                      "surface-container-lowest": "#0e0e0e",
+                      "on-primary": "#283500",
+                      "on-secondary-container": "#b7b5b4",
+                      "tertiary-container": "#e4e2e1",
+                      "on-background": "#e5e2e1",
+                      "tertiary": "#ffffff",
+                      "inverse-surface": "#e5e2e1",
+                      "error-container": "#93000a",
+                      "secondary-fixed-dim": "#c8c6c5",
+                      "on-secondary": "#303030",
+                      "surface-container-low": "#1c1b1b",
+                      "on-error-container": "#ffdad6",
+                      "surface-dim": "#131313",
+                      "on-error": "#690005",
+                      "surface-variant": "#353534",
+                      "on-secondary-fixed-variant": "#474746",
+                      "secondary-container": "#474746",
+                      "primary-fixed": "#c3f400",
+                      "surface": "#131313",
+                      "on-surface": "#e5e2e1",
+                      "secondary-fixed": "#e4e2e1",
+                      "primary-container": "#c3f400",
+                      "primary": "#ffffff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "lg": "40px",
+                      "margin-desktop": "48px",
+                      "md": "24px",
+                      "xl": "64px",
+                      "sm": "16px",
+                      "margin-mobile": "20px",
+                      "xs": "8px",
+                      "gutter": "16px",
+                      "base": "4px"
+              },
+              "fontFamily": {
+                      "label-bold": ["Inter"],
+                      "display-lg": ["Montserrat"],
+                      "body-lg": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "display-lg-mobile": ["Montserrat"],
+                      "headline-md": ["Montserrat"],
+                      "headline-sm": ["Montserrat"],
+                      "body-md": ["Inter"]
+              },
+              "fontSize": {
+                      "label-bold": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                      "display-lg": ["48px", {"lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                      "display-lg-mobile": ["36px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                      "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md min-h-screen flex flex-col">
+<!-- Top Navigation Header -->
+<header class="w-full top-0 sticky bg-background dark:bg-background border-b border-surface-variant dark:border-surface-variant z-50">
+<div class="flex items-center justify-between px-margin-mobile py-sm w-full">
+<button class="text-primary-fixed-dim dark:text-primary-fixed-dim hover:opacity-80 transition-opacity active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-display-lg-mobile text-display-lg-mobile font-extrabold text-primary-fixed dark:text-primary-fixed">FORGE ELITE</h1>
+<div class="w-6"></div> <!-- Spacer for balance -->
+</div>
+</header>
+<main class="flex-grow px-margin-mobile pt-sm pb-xl max-w-lg mx-auto w-full">
+<!-- Progress Section -->
+<section class="mb-lg">
+<div class="flex justify-between items-end mb-xs">
+<span class="font-label-bold text-label-bold text-primary-fixed uppercase tracking-wider">Step 2 of 3: Training Profile</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">66% Complete</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary-fixed w-[66%] transition-all duration-700 ease-out shadow-[0_0_8px_rgba(195,244,0,0.4)]"></div>
+</div>
+</section>
+<!-- Main Headline -->
+<section class="mb-lg text-center">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-xs">What Is Your Main Focus?</h2>
+<p class="text-on-surface-variant font-body-md">Personalize your journey by selecting your primary training methodology.</p>
+</section>
+<!-- Selection Cards (Bento/Vertical Layout) -->
+<section class="grid grid-cols-1 gap-gutter mb-xl">
+<!-- Calisthenics Card -->
+<div class="relative group cursor-pointer border border-surface-variant bg-surface-container-low p-md rounded-xl hover:border-primary-fixed-dim transition-all duration-300">
+<div class="flex items-start gap-md">
+<div class="bg-surface-container-highest p-sm rounded-lg group-hover:text-primary-fixed-dim transition-colors">
+<span class="material-symbols-outlined text-[32px]" data-icon="fitness_center">fitness_center</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Calisthenics</h3>
+<p class="text-on-surface-variant text-label-sm uppercase tracking-widest mt-1">bodyweight mastery</p>
+</div>
+</div>
+</div>
+<!-- Bodybuilding Card -->
+<div class="relative group cursor-pointer border border-surface-variant bg-surface-container-low p-md rounded-xl hover:border-primary-fixed-dim transition-all duration-300">
+<div class="flex items-start gap-md">
+<div class="bg-surface-container-highest p-sm rounded-lg group-hover:text-primary-fixed-dim transition-colors">
+<span class="material-symbols-outlined text-[32px]" data-icon="exercise">exercise</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Bodybuilding</h3>
+<p class="text-on-surface-variant text-label-sm uppercase tracking-widest mt-1">hypertrophy &amp; gym</p>
+</div>
+</div>
+</div>
+<!-- Hybrid / CrossFit Card (ACTIVE) -->
+<div class="relative group cursor-pointer border-2 border-primary-fixed bg-surface-container-low p-md rounded-xl glow-active transition-all duration-300">
+<div class="absolute top-4 right-4 text-primary-fixed">
+<span class="material-symbols-outlined" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex items-start gap-md">
+<div class="bg-primary-fixed/10 text-primary-fixed p-sm rounded-lg">
+<span class="material-symbols-outlined text-[32px]" data-icon="bolt">bolt</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary-fixed">Hybrid / CrossFit</h3>
+<p class="text-primary-fixed-dim text-label-sm uppercase tracking-widest mt-1">strength &amp; endurance</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Experience Slider Section -->
+<section class="bg-surface-container p-md rounded-xl border border-surface-variant">
+<div class="flex justify-between items-center mb-md">
+<label class="font-headline-sm text-headline-sm text-on-surface">Years of Experience</label>
+<div class="bg-primary-fixed px-sm py-1 rounded-full">
+<span class="font-label-bold text-label-bold text-on-primary-fixed" id="experience-label">3 Years - Intermediate</span>
+</div>
+</div>
+<div class="px-xs py-sm">
+<input class="w-full h-1.5 bg-surface-container-highest rounded-lg appearance-none cursor-pointer focus:outline-none" id="experience-slider" max="10" min="0" step="1" type="range" value="3">
+<div class="flex justify-between mt-sm">
+<span class="text-label-sm text-on-surface-variant">Rookie</span>
+<span class="text-label-sm text-on-surface-variant">Elite</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Shell -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-between items-center px-margin-mobile py-md bg-background border-t border-surface-container-highest shadow-lg z-50">
+<!-- Back Link -->
+<div class="flex items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-md hover:brightness-110 transition-all cursor-pointer active:scale-98 duration-100">
+<span class="material-symbols-outlined mr-2" data-icon="chevron_left">chevron_left</span>
+<span class="font-label-bold text-label-bold">Back</span>
+</div>
+<!-- Next Step Button -->
+<button class="flex items-center justify-center bg-primary-fixed dark:bg-primary-fixed text-on-primary-fixed rounded-full px-lg py-sm hover:brightness-110 transition-all active:scale-95 duration-100 shadow-[0_4px_15px_rgba(195,244,0,0.3)] min-w-[160px]">
+<span class="font-label-bold text-label-bold mr-2">Next Step</span>
+<span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</nav>
+<!-- Spacer for fixed footer -->
+<div class="h-32"></div>
+<script>
+        // Experience Slider Logic
+        const slider = document.getElementById('experience-slider');
+        const label = document.getElementById('experience-label');
+        
+        slider.addEventListener('input', function() {
+            const val = parseInt(this.value);
+            let status = 'Novice';
+            
+            if (val === 0) status = 'New Starter';
+            else if (val < 2) status = 'Beginner';
+            else if (val < 5) status = 'Intermediate';
+            else if (val < 8) status = 'Advanced';
+            else status = 'Elite Athlete';
+            
+            label.textContent = `${val} ${val === 1 ? 'Year' : 'Years'} - ${status}`;
+            
+            // Visual feedback on slider track
+            const percent = (val / 10) * 100;
+            this.style.background = `linear-gradient(to right, #c3f400 ${percent}%, #353534 ${percent}%)`;
+        });
+
+        // Trigger initial color
+        slider.dispatchEvent(new Event('input'));
+    </script>
+</body></html>

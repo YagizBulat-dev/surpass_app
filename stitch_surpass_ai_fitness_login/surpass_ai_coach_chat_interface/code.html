@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Coach Chat - Performance Focused</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&amp;family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary": "#303030",
+                    "error": "#ffb4ab",
+                    "surface-variant": "#353534",
+                    "background": "#131313",
+                    "secondary-fixed": "#e4e2e1",
+                    "on-surface-variant": "#c4c9ac",
+                    "surface": "#131313",
+                    "primary-fixed": "#c3f400",
+                    "on-tertiary-fixed": "#1b1c1c",
+                    "on-background": "#e5e2e1",
+                    "surface-container": "#201f1f",
+                    "surface-dim": "#131313",
+                    "on-surface": "#e5e2e1",
+                    "surface-container-highest": "#353534",
+                    "on-secondary-fixed": "#1b1c1c",
+                    "surface-tint": "#abd600",
+                    "surface-container-lowest": "#0e0e0e",
+                    "primary-fixed-dim": "#abd600",
+                    "inverse-primary": "#506600",
+                    "tertiary-fixed-dim": "#c8c6c6",
+                    "surface-container-high": "#2a2a2a",
+                    "on-primary": "#283500",
+                    "tertiary-container": "#e4e2e1",
+                    "secondary-container": "#474746",
+                    "on-secondary": "#303030",
+                    "on-primary-fixed": "#161e00",
+                    "on-error-container": "#ffdad6",
+                    "error-container": "#93000a",
+                    "on-primary-fixed-variant": "#3c4d00",
+                    "on-tertiary-container": "#656464",
+                    "on-secondary-fixed-variant": "#474746",
+                    "surface-bright": "#393939",
+                    "secondary": "#c8c6c5",
+                    "outline": "#8e9379",
+                    "on-secondary-container": "#b7b5b4",
+                    "tertiary-fixed": "#e4e2e1",
+                    "tertiary": "#ffffff",
+                    "inverse-on-surface": "#313030",
+                    "outline-variant": "#444933",
+                    "on-tertiary-fixed-variant": "#474747",
+                    "on-primary-container": "#556d00",
+                    "primary": "#ffffff",
+                    "primary-container": "#c3f400",
+                    "inverse-surface": "#e5e2e1",
+                    "secondary-fixed-dim": "#c8c6c5",
+                    "on-error": "#690005",
+                    "surface-container-low": "#1c1b1b"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "lg": "40px",
+                    "xs": "8px",
+                    "sm": "16px",
+                    "margin-desktop": "48px",
+                    "base": "4px",
+                    "gutter": "16px",
+                    "xl": "64px",
+                    "md": "24px",
+                    "margin-mobile": "20px"
+            },
+            "fontFamily": {
+                    "label-bold": ["Inter"],
+                    "headline-sm": ["Montserrat"],
+                    "headline-md": ["Montserrat"],
+                    "display-lg": ["Montserrat"],
+                    "display-lg-mobile": ["Montserrat"],
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "label-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "label-bold": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "display-lg": ["48px", {"lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #131313;
+            color: #e5e2e1;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .ai-glow {
+            box-shadow: 0 0 15px rgba(195, 244, 0, 0.1);
+            border: 1px solid rgba(195, 244, 0, 0.2);
+        }
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .message-fade-in {
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="flex flex-col h-screen overflow-hidden font-body-md text-body-md selection:bg-primary-container selection:text-on-primary-container">
+<!-- Top AppBar (From Shared Components) -->
+<header class="w-full top-0 sticky z-50 bg-background dark:bg-background border-b border-surface-container-highest">
+<div class="flex justify-between items-center px-margin-mobile py-xs w-full max-w-screen-xl mx-auto h-16">
+<div class="flex items-center gap-3">
+<button class="p-2 hover:opacity-80 transition-opacity active:scale-90 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface">arrow_back</span>
+</button>
+<h1 class="font-headline-sm text-headline-sm-mobile text-primary-fixed uppercase tracking-tight">AI COACH</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 hover:opacity-80 transition-opacity active:scale-90 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface">settings</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Chat Canvas -->
+<main class="flex-1 overflow-y-auto px-margin-mobile py-md space-y-lg scrollbar-hide">
+<!-- User Message -->
+<div class="flex justify-end message-fade-in">
+<div class="max-w-[85%] bg-surface-container-high rounded-2xl rounded-tr-none px-sm py-xs border border-surface-container-highest">
+<p class="font-body-md text-on-surface">Analyze my lunch today. Here's the picture.</p>
+<div class="mt-xs rounded-xl overflow-hidden border border-surface-container-highest">
+<img alt="Meal" class="w-full h-auto object-cover aspect-square" src="https://lh3.googleusercontent.com/aida/AP1WRLskYp9MxC0UqMY_e_gKNqMZyUJx1eKFvRdFfqAK0Gz7IzTJ1VmdHBxWZvkSC66SMT9WaNXuXLeAIALG1sBnMhNp4_zEs9vNztEf29nvFR9QItiXyBIiHKaOhdNgvXR7u2XeaCL7aQ0vw4UasGRg9mYJRejj-CrQDEhyBF0m2xi_wLe8_6NkCA3tkGifr9qcHBIBLWpY0bPETH2zgnJKKuJydqsGkJixYGFFutlrYi45TrN2bphVmzF21Q"/>
+</div>
+</div>
+</div>
+<!-- AI Coach Message with Meal Analysis -->
+<div class="flex justify-start message-fade-in">
+<div class="max-w-[90%] bg-surface-container-low ai-glow rounded-2xl rounded-tl-none px-sm py-sm border border-primary-fixed/20">
+<div class="flex items-center gap-2 mb-xs">
+<div class="w-2 h-2 bg-primary-fixed rounded-full animate-pulse"></div>
+<span class="font-label-bold text-primary-fixed uppercase text-xs tracking-widest">AI ANALYSIS COMPLETE</span>
+</div>
+<p class="font-body-md text-on-surface-variant mb-md leading-relaxed">
+                    Great choice! This is a high-performance meal. You have a lean protein source (Grilled Chicken), slow-release complex carbohydrates (White Rice), and micronutrient-dense greens (Broccoli).
+                </p>
+<!-- Macro Grid -->
+<div class="grid grid-cols-3 gap-xs mb-md">
+<div class="bg-surface-container-highest p-xs rounded-lg flex flex-col items-center border border-outline-variant">
+<span class="font-label-sm text-on-surface-variant uppercase text-[10px]">Kcal</span>
+<span class="font-headline-sm text-primary-fixed">450</span>
+</div>
+<div class="bg-surface-container-highest p-xs rounded-lg flex flex-col items-center border border-outline-variant">
+<span class="font-label-sm text-on-surface-variant uppercase text-[10px]">Protein</span>
+<span class="font-headline-sm text-primary-fixed">42<span class="text-xs ml-0.5">g</span></span>
+</div>
+<div class="bg-surface-container-highest p-xs rounded-lg flex flex-col items-center border border-outline-variant">
+<span class="font-label-sm text-on-surface-variant uppercase text-[10px]">Carbs</span>
+<span class="font-headline-sm text-primary-fixed">55<span class="text-xs ml-0.5">g</span></span>
+</div>
+</div>
+<div class="space-y-xs">
+<div class="flex items-center justify-between text-label-sm">
+<span class="text-on-surface-variant">Macro Balance</span>
+<span class="text-primary-fixed">Optimized for Growth</span>
+</div>
+<div class="w-full h-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary-fixed w-[75%]"></div>
+</div>
+</div>
+<p class="font-body-md text-on-surface-variant mt-md text-sm italic">
+                    Tip: Add a squeeze of lemon to the chicken to improve iron absorption from the broccoli.
+                </p>
+</div>
+</div>
+<!-- System Status -->
+<div class="flex justify-center">
+<span class="bg-surface-container-highest px-sm py-1 rounded-full font-label-sm text-on-surface-variant uppercase tracking-widest text-[10px]">Today 12:45 PM</span>
+</div>
+<!-- Bot Typing Indicator (Optional Aesthetic) -->
+<div class="flex justify-start opacity-0 transition-opacity" id="typing">
+<div class="bg-surface-container-low ai-glow rounded-full px-sm py-2 border border-primary-fixed/20 flex gap-1">
+<div class="w-1.5 h-1.5 bg-primary-fixed rounded-full animate-bounce [animation-delay:-0.3s]"></div>
+<div class="w-1.5 h-1.5 bg-primary-fixed rounded-full animate-bounce [animation-delay:-0.15s]"></div>
+<div class="w-1.5 h-1.5 bg-primary-fixed rounded-full animate-bounce"></div>
+</div>
+</div>
+</main>
+<!-- Bottom Input Area -->
+<div class="p-margin-mobile bg-background/80 backdrop-blur-md pb-10">
+<div class="max-w-screen-xl mx-auto flex items-center gap-sm">
+<!-- Camera/Scan Action -->
+<button class="w-12 h-12 flex items-center justify-center rounded-xl bg-surface-container-high text-on-surface border border-surface-container-highest hover:bg-surface-container-highest transition-colors active:scale-95">
+<span class="material-symbols-outlined">add_a_photo</span>
+</button>
+<!-- Main Input Container -->
+<div class="flex-1 relative flex items-center">
+<input class="w-full bg-surface-container-highest text-on-surface placeholder-on-surface-variant/50 border-none rounded-2xl py-3.5 px-sm focus:ring-1 focus:ring-primary-fixed/50 font-body-md" placeholder="Ask about your workout or diet..." type="text"/>
+<div class="absolute right-xs flex items-center gap-xs">
+<button class="w-10 h-10 flex items-center justify-center rounded-xl bg-primary-container text-on-primary-fixed hover:opacity-90 active:scale-90 transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">send</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Script for simple UI feedback -->
+<script>
+        const input = document.querySelector('input');
+        const typing = document.getElementById('typing');
+
+        input.addEventListener('input', (e) => {
+            if (e.target.value.length > 0) {
+                typing.classList.remove('opacity-0');
+            } else {
+                typing.classList.add('opacity-0');
+            }
+        });
+
+        // Simple scroll to bottom on load
+        window.onload = () => {
+            const main = document.querySelector('main');
+            main.scrollTop = main.scrollHeight;
+        };
+    </script>
+</body></html>

@@ -1,0 +1,313 @@
+<!DOCTYPE html><html class="dark" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>SURPASS | Nutrition Tracker</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&amp;family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error": "#690005",
+                    "on-tertiary-container": "#656464",
+                    "surface-tint": "#abd600",
+                    "on-surface-variant": "#c4c9ac",
+                    "on-secondary-fixed-variant": "#474746",
+                    "primary-fixed": "#c3f400",
+                    "inverse-on-surface": "#313030",
+                    "error": "#ffb4ab",
+                    "on-secondary-container": "#b7b5b4",
+                    "on-primary-fixed-variant": "#3c4d00",
+                    "on-primary-fixed": "#161e00",
+                    "on-background": "#e5e2e1",
+                    "on-primary": "#283500",
+                    "background": "#131313",
+                    "surface-variant": "#353534",
+                    "surface-container": "#201f1f",
+                    "outline": "#8e9379",
+                    "surface": "#131313",
+                    "secondary": "#c8c6c5",
+                    "primary-fixed-dim": "#abd600",
+                    "inverse-surface": "#e5e2e1",
+                    "on-primary-container": "#556d00",
+                    "secondary-container": "#474746",
+                    "on-tertiary-fixed-variant": "#474747",
+                    "surface-container-highest": "#353534",
+                    "surface-container-high": "#2a2a2a",
+                    "tertiary-fixed": "#e4e2e1",
+                    "surface-dim": "#131313",
+                    "error-container": "#93000a",
+                    "tertiary-fixed-dim": "#c8c6c6",
+                    "secondary-fixed-dim": "#c8c6c5",
+                    "outline-variant": "#444933",
+                    "surface-container-lowest": "#0e0e0e",
+                    "on-tertiary": "#303030",
+                    "on-secondary-fixed": "#1b1c1c",
+                    "primary": "#ffffff",
+                    "tertiary": "#ffffff",
+                    "on-tertiary-fixed": "#1b1c1c",
+                    "on-surface": "#e5e2e1",
+                    "tertiary-container": "#e4e2e1",
+                    "on-secondary": "#303030",
+                    "primary-container": "#c3f400",
+                    "secondary-fixed": "#e4e2e1",
+                    "on-error-container": "#ffdad6",
+                    "surface-bright": "#393939",
+                    "inverse-primary": "#506600",
+                    "surface-container-low": "#1c1b1b",
+                    "cyan-accent": "#00E5FF"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sm": "16px",
+                    "md": "24px",
+                    "gutter": "16px",
+                    "margin-desktop": "48px",
+                    "base": "4px",
+                    "xs": "8px",
+                    "xl": "64px",
+                    "margin-mobile": "20px",
+                    "lg": "40px"
+            },
+            "fontFamily": {
+                    "label-bold": ["Inter"],
+                    "display-lg": ["Montserrat"],
+                    "body-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-sm": ["Montserrat"],
+                    "display-lg-mobile": ["Montserrat"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Montserrat"]
+            },
+            "fontSize": {
+                    "label-bold": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                    "display-lg": ["48px", {"lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "700"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #121212;
+            color: #e5e2e1;
+            -webkit-font-smoothing: antialiased;
+        }
+        .ring-gradient {
+            background: conic-gradient(#c3f400 76.8%, #2a2a2a 0);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="font-body-md text-body-md overflow-x-hidden">
+<!-- Top App Bar (Shared Component Strategy) -->
+<header class="w-full top-0 sticky z-50 bg-background/80 backdrop-blur-md flex justify-between items-center px-margin-mobile h-16 w-full">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full border border-outline-variant bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A cinematic, low-angle profile portrait of a high-performance athlete in a dark, high-contrast fitness studio. The lighting is dominated by sharp, cool cyan rim lighting and warm neon green highlights on the skin. The background is a void-like deep black, emphasizing a disciplined, aggressive, yet premium professional aesthetic. The skin texture is realistic with fine beads of sweat, symbolizing intense athletic discipline." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBxB0UVJnmOC_PKDFzAdsZCPcot9OTdyPLetHjQHlddptLbfA1jORgucMIKDnP62EZkkAERnmdQMJXKGYz63lHLMhYgfIrSt5wMEe1kxrDoshdNgerbmqkTwsx9p1aVmGsDCiXTjT_PztjUTQwxBkKN8HETbia4fd8BCrKAkc2nYUl3prB9bRb-T8jrwvwQxA8YHBasCW48dlZcYHoJ9sGdoMEMzmw_91RJcbBHt7rlScbtuiNx6PRRpWwgRD6MxdFRxWvvAQMLg">
+</div>
+<h1 class="font-display-lg-mobile text-display-lg-mobile text-primary-fixed tracking-tighter">SURPASS</h1>
+</div>
+<button class="material-symbols-outlined text-primary-fixed hover:opacity-80 transition-opacity duration-200" data-icon="settings">settings</button>
+</header>
+<main class="pb-32 px-margin-mobile max-w-md mx-auto">
+<!-- Date Selector -->
+<div class="mt-xs mb-lg overflow-x-auto hide-scrollbar flex items-center space-x-4 py-2">
+<div class="flex flex-col items-center min-w-[50px] opacity-40">
+<span class="font-label-sm text-label-sm">Mon</span>
+<span class="font-headline-sm text-headline-sm">22</span>
+</div>
+<div class="flex flex-col items-center min-w-[50px] opacity-40">
+<span class="font-label-sm text-label-sm">Tue</span>
+<span class="font-headline-sm text-headline-sm">23</span>
+</div>
+<div class="flex flex-col items-center min-w-[70px] bg-primary-fixed/10 py-3 rounded-2xl border border-primary-fixed/20">
+<span class="font-label-bold text-label-bold text-primary-fixed">Today</span>
+<span class="font-headline-sm text-headline-sm text-primary-fixed">Jul 24</span>
+</div>
+<div class="flex flex-col items-center min-w-[50px] opacity-40">
+<span class="font-label-sm text-label-sm">Thu</span>
+<span class="font-headline-sm text-headline-sm">25</span>
+</div>
+<div class="flex flex-col items-center min-w-[50px] opacity-40">
+<span class="font-label-sm text-label-sm">Fri</span>
+<span class="font-headline-sm text-headline-sm">26</span>
+</div>
+</div>
+<!-- Central Macro Overview Widget -->
+<section class="bg-surface-container-high rounded-3xl p-md border border-surface-variant mb-lg shadow-xl">
+<div class="flex flex-col items-center mb-lg relative">
+<!-- Circular Progress -->
+<div class="w-48 h-48 rounded-full ring-gradient flex items-center justify-center relative shadow-[0_0_20px_rgba(0,229,255,0.3)]">
+<div class="w-[88%] h-[88%] bg-surface-container-high rounded-full flex flex-col items-center justify-center shadow-inner">
+<span class="font-display-lg-mobile text-display-lg-mobile text-on-surface">1,920</span>
+<span class="font-label-bold text-label-bold text-on-surface-variant uppercase">kcal remaining</span>
+</div>
+</div>
+<div class="absolute top-0 right-0">
+<span class="font-label-sm text-label-sm bg-surface-container px-3 py-1 rounded-full border border-outline-variant">Total: 2,500</span>
+</div>
+</div>
+<!-- Macro Bars -->
+<div class="space-y-sm">
+<!-- Protein -->
+<div class="space-y-base">
+<div class="flex justify-between font-label-bold text-label-bold">
+<span class="">Protein</span>
+<span class="text-primary-fixed"><span class="font-bold">140g</span><span class="opacity-40 font-normal"> / 180g</span></span>
+</div>
+<div class="h-2.5 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary-fixed rounded-full" style="width: 77%"></div>
+</div>
+</div>
+<!-- Carbs -->
+<div class="space-y-base">
+<div class="flex justify-between font-label-bold text-label-bold">
+<span class="">Carbs</span>
+<span class="text-cyan-accent"><span class="font-bold">210g</span><span class="opacity-40 font-normal"> / 280g</span></span>
+</div>
+<div class="h-2.5 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-cyan-accent rounded-full" style="width: 75%"></div>
+</div>
+</div>
+<!-- Fats -->
+<div class="space-y-base">
+<div class="flex justify-between font-label-bold text-label-bold">
+<span class="">Fats</span>
+<span class="text-on-primary-container"><span class="font-bold">50g</span><span class="opacity-40 font-normal"> / 70g</span></span>
+</div>
+<div class="h-2.5 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-on-primary-container rounded-full" style="width: 71%"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Meal Tracking Cards -->
+<div class="space-y-md">
+<h2 class="font-headline-md text-headline-md px-1">Meals</h2>
+<!-- Breakfast -->
+<div class="group bg-surface-container-low border border-surface-variant rounded-2xl p-md flex items-center justify-between hover:bg-surface-container transition-colors shadow-sm hover:shadow-md">
+<div class="flex gap-md items-center">
+<div class="w-14 h-14 rounded-xl overflow-hidden bg-surface-variant">
+<img class="w-full h-full object-cover opacity-80" data-alt="A high-end, professionally plated breakfast scene in a minimalist dark kitchen. A ceramic bowl contains steel-cut oatmeal topped with a perfect scoop of chocolate whey protein, fresh blueberries, and a drizzle of almond butter. The lighting is moody and directional, highlighting textures and colors against a matte black countertop. Pure, clean fitness nutrition aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDy8F31jpNkIsWpTT8fxQydKcJCTwDRZephPl6tSa_CtROeUFWEtqoCkpjaRNzVPjb8WXUa-MUITmyP7SEWdtnj_swFrP7FzbU-nNVgNBravMcLgdq0g5RKRy_cIrKhivKuw9O0B2J4yoIYqpoTgQZJyzzRO1Rwd29a2jZmtHmbIW_wsg9seTuFzsCczEOVtaFI78gPiw1jMZ_1fBBRSzK35JTbDE80r_0QJX7Fq1lfnyyVaBLIwC_FMBh4LupyN3K6IGuPL7gSmw">
+</div>
+<div>
+<h3 class="font-label-bold text-label-bold text-on-surface">Breakfast</h3>
+<p class="text-on-surface-variant text-sm">Oatmeal &amp; Whey Protein</p>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-label-bold text-label-bold text-primary-fixed">450 kcal</span>
+<span class="material-symbols-outlined text-primary-fixed" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+<!-- Lunch -->
+<div class="group bg-surface-container-low border border-surface-variant rounded-2xl p-md flex items-center justify-between hover:bg-surface-container transition-colors shadow-sm hover:shadow-md">
+<div class="flex gap-md items-center">
+<div class="w-14 h-14 rounded-xl overflow-hidden bg-surface-variant">
+<img class="w-full h-full object-cover opacity-80" data-alt="Close up of a vibrant grilled chicken grain bowl. Features perfectly charred chicken breast strips, vibrant steamed broccoli, and fluffy quinoa. The lighting is high-contrast with neon green accents reflecting on the glass bowl, set against a dark, tech-focused background. Professional meal prep photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzYlOjICPZ8uIRv8ewsEJvN_wxCi5UArYc7ABWn4gIHsxUbjcRiomwzqORGL92jqD7bnT-fO4OiFghcz8U2ZHLHG2y-s8N6qP5L_Vf-rLF_E36r0ZBp6PzyAFLbX4P4jgZuZyovB2rPq-oJEVl3AtV689OsxXHiFsBOjn1D6r2jN6I4gc8JWYXj0H1WFiKQKaDD1kU3d1DINgPOKpSaMHxA39eqc1cq4nW_83Nj-gKt2sz5iEfY-7iqe4c8Pu7EbiQUzM5Qo7fbw">
+</div>
+<div>
+<h3 class="font-label-bold text-label-bold text-on-surface">Lunch</h3>
+<p class="text-on-surface-variant text-sm">Grilled Chicken Bowl</p>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-label-bold text-label-bold text-primary-fixed">680 kcal</span>
+<span class="material-symbols-outlined text-primary-fixed" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+<!-- Dinner (Pending) -->
+<div class="bg-surface-container-highest/20 border-2 border-dashed border-cyan-accent/30 rounded-2xl p-lg flex flex-col items-center justify-center group cursor-pointer hover:border-cyan-accent hover:shadow-[0_0_15px_rgba(0,229,255,0.2)] transition-all duration-300"><div class="bg-cyan-accent text-background rounded-full p-sm mb-sm group-hover:scale-110 transition-transform"><span class="material-symbols-outlined !text-4xl" data-weight="fill">photo_camera</span></div><h3 class="font-headline-sm text-headline-sm text-cyan-accent">Scan Meal with AI</h3><p class="text-on-surface-variant text-center px-4 mt-xs">Point your camera at your food to automatically track macros.</p><button class="mt-md bg-surface-container border border-outline-variant px-lg py-sm rounded-full font-label-bold text-label-bold hover:bg-surface-variant flex items-center gap-2"><span class="material-symbols-outlined">add</span> Quick Add</button></div>
+</div>
+<!-- Water Intake Widget -->
+<section class="mt-lg bg-surface-container rounded-2xl p-md border border-surface-variant">
+<div class="flex items-center justify-between mb-sm">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-cyan-accent/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-cyan-accent" style="font-variation-settings: 'FILL' 1;">water_drop</span>
+</div>
+<div>
+<h4 class="font-label-bold text-label-bold">Water Intake</h4>
+<p class="text-on-surface-variant text-sm">2.2L / 3.0L</p>
+</div>
+</div>
+<div class="flex gap-xs">
+<button class="w-12 h-10 rounded-xl bg-surface-variant flex items-center justify-center font-label-bold text-label-bold hover:bg-outline-variant active:scale-95 transition-all">+250</button>
+<button class="w-12 h-10 rounded-xl bg-surface-variant flex items-center justify-center font-label-bold text-label-bold hover:bg-outline-variant active:scale-95 transition-all">+500</button>
+</div>
+</div>
+<div class="h-2 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-cyan-accent rounded-full" style="width: 73%"></div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar (Shared Component Strategy) -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface-container dark:bg-surface-container flex justify-around items-center h-20 px-2 pb-safe w-full border-t border-surface-variant shadow-[0_-4px_20px_rgba(0,0,0,0.4)]"><a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary-fixed transition-colors active:scale-95 duration-150" href="#">
+  <span class="material-symbols-outlined">home</span>
+  <span class="font-label-sm text-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary-fixed transition-colors active:scale-95 duration-150" href="#">
+  <span class="material-symbols-outlined">fitness_center</span>
+  <span class="font-label-sm text-label-sm">Training</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary-fixed transition-colors active:scale-95 duration-150" href="#">
+  <span class="material-symbols-outlined">insights</span>
+  <span class="font-label-sm text-label-sm">Insights</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary-fixed transition-colors active:scale-95 duration-150" href="#">
+  <span class="material-symbols-outlined">groups</span>
+  <span class="font-label-sm text-label-sm">Social</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary-fixed font-bold bg-primary-fixed/10 rounded-xl px-3 py-1 active:scale-95 duration-150" href="#">
+  <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+  <span class="font-label-sm text-label-sm">Profile</span>
+</a></nav>
+<script>
+        // Simple Micro-interaction for water tracker
+        const waterButtons = document.querySelectorAll('button');
+        waterButtons.forEach(btn => {
+            if(btn.innerText.includes('+')) {
+                btn.addEventListener('click', () => {
+                    // Logic for visual feedback only
+                    btn.classList.add('bg-primary-fixed', 'text-background');
+                    setTimeout(() => {
+                        btn.classList.remove('bg-primary-fixed', 'text-background');
+                    }, 300);
+                });
+            }
+        });
+    </script>
+
+
+
+
+
+
+</body></html>

@@ -1,0 +1,261 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>AI Coach - High Performance UI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&amp;family=Inter:wght@400;500;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=Montserrat:wght@100..900&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glow-cyan {
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.3);
+        }
+        .glow-neon {
+            box-shadow: 0 0 12px rgba(204, 255, 0, 0.4);
+        }
+        ::-webkit-scrollbar {
+            display: none;
+        }
+        .glass-input {
+            background: rgba(30, 30, 30, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#201f1f",
+                        "surface-container-highest": "#353534",
+                        "error": "#ffb4ab",
+                        "on-secondary-fixed": "#1b1c1c",
+                        "surface-container-lowest": "#0e0e0e",
+                        "primary-fixed-dim": "#abd600",
+                        "on-primary-fixed": "#161e00",
+                        "surface-container-high": "#2a2a2a",
+                        "on-tertiary-fixed": "#1b1c1c",
+                        "tertiary": "#ffffff",
+                        "on-surface-variant": "#c4c9ac",
+                        "on-error-container": "#ffdad6",
+                        "primary-container": "#c3f400",
+                        "on-tertiary-container": "#656464",
+                        "secondary": "#c8c6c5",
+                        "on-error": "#690005",
+                        "inverse-surface": "#e5e2e1",
+                        "on-secondary-container": "#b7b5b4",
+                        "on-primary": "#283500",
+                        "secondary-fixed": "#e4e2e1",
+                        "primary": "#ffffff",
+                        "outline": "#8e9379",
+                        "tertiary-fixed": "#e4e2e1",
+                        "surface-tint": "#abd600",
+                        "outline-variant": "#444933",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "inverse-primary": "#506600",
+                        "on-secondary": "#303030",
+                        "on-primary-fixed-variant": "#3c4d00",
+                        "surface-container-low": "#1c1b1b",
+                        "on-tertiary-fixed-variant": "#474747",
+                        "tertiary-fixed-dim": "#c8c6c6",
+                        "tertiary-container": "#e4e2e1",
+                        "background": "#131313",
+                        "on-tertiary": "#303030",
+                        "surface-variant": "#353534",
+                        "on-surface": "#e5e2e1",
+                        "on-secondary-fixed-variant": "#474746",
+                        "secondary-container": "#474746",
+                        "on-primary-container": "#556d00",
+                        "on-background": "#e5e2e1",
+                        "error-container": "#93000a",
+                        "surface": "#131313",
+                        "primary-fixed": "#c3f400",
+                        "surface-bright": "#393939",
+                        "inverse-on-surface": "#313030",
+                        "surface-dim": "#131313"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "16px",
+                        "md": "24px",
+                        "margin-desktop": "48px",
+                        "lg": "40px",
+                        "xs": "8px",
+                        "margin-mobile": "20px",
+                        "xl": "64px",
+                        "gutter": "16px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "label-bold": ["Inter"],
+                        "display-lg": ["Montserrat"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-sm": ["Montserrat"],
+                        "headline-md": ["Montserrat"],
+                        "display-lg-mobile": ["Montserrat"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-bold": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                        "display-lg": ["48px", {"lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "display-lg-mobile": ["36px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased selection:bg-primary-fixed selection:text-on-primary-fixed overflow-hidden">
+<!-- Top Navigation Bar -->
+<header class="w-full top-0 sticky bg-background dark:bg-background border-b border-surface-container-highest z-50">
+<div class="flex justify-between items-center px-margin-mobile py-xs w-full max-w-screen-xl mx-auto">
+<div class="flex items-center gap-3">
+<div class="relative">
+<div class="w-10 h-10 rounded-full border-2 border-[#00E5FF] p-0.5 overflow-hidden glow-cyan ring-2">
+<img class="w-full h-full object-cover rounded-full" data-alt="A futuristic AI digital avatar with a glowing cyan neon ring around it, set against a dark tech-inspired background with subtle glitch effects. The aesthetic is high-performance, sleek, and minimalist, using a deep charcoal and electric blue color scheme to convey advanced intelligence and fitness optimization." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAsmfyb4zf4cguhp4ZLPxVyJ8NaSa9WTzT6K5YGP-NzrUL3IebiBL6rNT2hGXsykuenng84SWo1J1CcCKU5j1-wCIU4hSYfAD9IvRS-W0V7S3yMRxUGk4jnIFrwXzx_HVXmeG1O7DFI8mJbx24pq0HgkfG4R4tD0xcaIrvSPRLH-pHQAr4Lx-bXIwRk1D2cMoF9I4nN2Z3P18xa3olJzfasP_91NhgMaXRX_iNaIsn7ZFe6pTxEa7WB4CeXE1AaUgmoN2xave8Uw">
+</div>
+<div class="absolute bottom-0 right-0 w-3 h-3 bg-[#00E5FF] rounded-full border-2 border-background"></div>
+</div>
+<div>
+<h1 class="font-headline-sm text-headline-sm-mobile md:font-headline-sm md:text-headline-sm text-primary-fixed leading-tight uppercase tracking-widest">AI COACH</h1>
+<p class="text-[10px] uppercase font-bold text-[#00E5FF] tracking-tighter">Active Analysis Mode</p>
+</div>
+</div>
+<button class="hover:opacity-80 transition-opacity scale-95 active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-on-surface-variant">settings</span>
+</button>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="h-[calc(100vh-140px)] overflow-y-auto px-margin-mobile pb-32 pt-6 space-y-8 scroll-smooth">
+<!-- Quick Action Pills -->
+<div class="flex gap-3 overflow-x-auto pb-2 -mx-margin-mobile px-margin-mobile scrollbar-hide">
+<button class="flex-none flex items-center gap-2 px-4 py-2 bg-surface-container-high border border-outline-variant rounded-full hover:bg-surface-variant transition-colors group border-[#00E5FF]/30">
+<span class="material-symbols-outlined text-[#00E5FF] text-[18px]">camera</span>
+<span class="font-label-bold text-label-bold whitespace-nowrap">Scan Meal</span>
+</button>
+<button class="flex-none flex items-center gap-2 px-4 py-2 bg-surface-container-high border border-outline-variant rounded-full hover:bg-surface-variant transition-colors group border-[#00E5FF]/30">
+<span class="material-symbols-outlined text-[#00E5FF] text-[18px]">fitness_center</span>
+<span class="font-label-bold text-label-bold whitespace-nowrap">Analyze Form</span>
+</button>
+<button class="flex-none flex items-center gap-2 px-4 py-2 bg-surface-container-high border border-outline-variant rounded-full hover:bg-surface-variant transition-colors group border-[#00E5FF]/30">
+<span class="material-symbols-outlined text-[#00E5FF] text-[18px]">psychology</span>
+<span class="font-label-bold text-label-bold whitespace-nowrap">Workout Advice</span>
+</button>
+</div>
+<!-- Chat Feed -->
+<div class="space-y-8 max-w-2xl mx-auto w-full">
+<!-- User Message with Image -->
+<div class="flex flex-col items-end space-y-3">
+<div class="w-full max-w-[280px] sm:max-w-xs rounded-xl overflow-hidden border border-surface-container-highest shadow-2xl">
+<img class="w-full h-auto object-cover aspect-square" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-D8U5omRKHs_wYJzJ55aZhjyfaDJlwnBsTHrssgcT6Db734Myjni8iO9NBc3hIIX2PJzl5MqCmOGlkq1Xhaq14l8HvFwUn-2ZtZXPcWxxWnCk4eDz_pI3ubTaAhOhQAWxmX-zp5xMINEIv3WuLF3MOiECwnpzyDCXMXq8pyZbvWJ5f0Z5rPSJJHAEyqgtBE4EuirTB7cdJ_rGJgbSMvyyPkZM1vZk26GRTgrOOa3fd9QVVPBq-ghojKHHRopaMk9ADP2moZ0hxA">
+</div>
+<div class="bg-primary-container text-on-primary-container px-4 py-3 rounded-2xl rounded-tr-none max-w-[85%]">
+<p class="font-body-md text-body-md">Is this enough protein for my post-workout?</p>
+</div>
+</div>
+<!-- AI Response Card -->
+<div class="flex flex-col items-start space-y-4">
+<div class="bg-[#1E1E1E] border border-outline-variant rounded-2xl rounded-tl-none p-5 max-w-[90%] shadow-xl relative overflow-hidden bg-surface-container-lowest glow-cyan">
+<!-- Subtle Glow Accent -->
+<div class="absolute top-0 left-0 w-1 h-full bg-[#00E5FF]"></div>
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="bg-[#2A2A2A] text-on-surface px-3 py-1 rounded-full text-[12px] font-bold border border-outline-variant flex items-center gap-1">
+<span class="">🔥</span> 520 kcal
+                        </span>
+<span class="bg-[#00E5FF]/10 text-[#00E5FF] px-3 py-1 rounded-full text-[12px] font-bold border border-[#00E5FF]/30 flex items-center gap-1">
+<span class="">🥩</span> 45g Protein
+                        </span>
+<span class="bg-[#2A2A2A] text-on-surface px-3 py-1 rounded-full text-[12px] font-bold border border-outline-variant flex items-center gap-1">
+<span class="">🍚</span> 60g Carbs
+                        </span>
+</div>
+<p class="font-body-md text-body-md text-on-surface leading-relaxed mb-4">
+                        Great choice! You have reached <span class="text-[#00E5FF] font-bold">75%</span> of your daily protein target. This meal is perfectly balanced for muscle recovery.
+                    </p>
+<!-- Progress Bar Component -->
+<div class="space-y-1">
+<div class="flex justify-between text-[10px] font-bold text-on-surface-variant uppercase tracking-tighter">
+<span class="">Protein Progress</span>
+<span class="">135g / 180g</span>
+</div>
+<div class="w-full h-1.5 bg-[#2A2A2A] rounded-full overflow-hidden">
+<div class="h-full bg-primary-fixed w-3/4 glow-neon"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Input Bar & Bottom Nav -->
+<div class="fixed bottom-0 w-full z-50">
+<!-- Floating Input Field -->
+<div class="px-margin-mobile mb-4 max-w-2xl mx-auto">
+<div class="glass-input p-2 rounded-full flex items-center gap-2 group focus-within:ring-1 ring-[#00E5FF] shadow-2xl">
+<button class="w-10 h-10 flex items-center justify-center text-[#00E5FF] hover:bg-white/5 rounded-full transition-colors">
+<span class="material-symbols-outlined">photo_camera</span>
+</button>
+<input class="flex-1 bg-transparent border-none focus:ring-0 text-on-surface font-body-md placeholder-on-surface-variant/50" placeholder="Ask your AI Coach..." type="text">
+<button class="w-10 h-10 bg-[#CCFF00] text-on-primary rounded-full flex items-center justify-center glow-neon active:scale-90 transition-transform">
+<span class="material-symbols-outlined font-bold">arrow_upward</span>
+</button>
+</div>
+</div>
+<!-- System Navigation -->
+<nav class="bg-surface-container border-t border-surface-container-highest shadow-lg flex justify-around items-center px-4 py-2 border-outline-variant"><button class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full p-3 active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined">home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant p-3 hover:text-primary transition-colors active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined">fitness_center</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant p-3 hover:text-primary transition-colors active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined">insights</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant p-3 hover:text-primary transition-colors active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined">groups</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant p-3 hover:text-primary transition-colors active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined">person</span>
+</button></nav>
+</div>
+<!-- Interaction Script -->
+<script>
+        // Simple micro-interaction for input glow
+        const input = document.querySelector('input');
+        const glass = document.querySelector('.glass-input');
+
+        input.addEventListener('focus', () => {
+            glass.style.boxShadow = '0 0 20px rgba(0, 229, 255, 0.15)';
+        });
+
+        input.addEventListener('blur', () => {
+            glass.style.boxShadow = 'none';
+        });
+
+        // Scroll into view on load
+        window.addEventListener('DOMContentLoaded', () => {
+            const main = document.querySelector('main');
+            main.scrollTop = main.scrollHeight;
+        });
+    </script>
+
+
+
+
+</body></html>

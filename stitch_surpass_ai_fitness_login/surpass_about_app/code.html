@@ -1,0 +1,317 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>About App - Calisthenics AI Coach</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&amp;family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed-variant": "#474747",
+                    "secondary": "#c8c6c5",
+                    "outline-variant": "#444933",
+                    "outline": "#8e9379",
+                    "on-secondary-fixed": "#1b1c1c",
+                    "tertiary-container": "#e4e2e1",
+                    "on-secondary": "#303030",
+                    "secondary-container": "#474746",
+                    "on-tertiary-fixed": "#1b1c1c",
+                    "surface-container": "#201f1f",
+                    "on-tertiary": "#303030",
+                    "on-surface-variant": "#c4c9ac",
+                    "tertiary-fixed-dim": "#c8c6c6",
+                    "surface-container-low": "#1c1b1b",
+                    "surface-container-highest": "#353534",
+                    "on-primary-fixed-variant": "#3c4d00",
+                    "primary-fixed-dim": "#abd600",
+                    "surface": "#131313",
+                    "on-primary-fixed": "#161e00",
+                    "tertiary-fixed": "#e4e2e1",
+                    "surface-variant": "#353534",
+                    "secondary-fixed": "#e4e2e1",
+                    "on-background": "#e5e2e1",
+                    "surface-dim": "#131313",
+                    "on-tertiary-container": "#656464",
+                    "on-error": "#690005",
+                    "background": "#131313",
+                    "on-surface": "#e5e2e1",
+                    "surface-container-lowest": "#0e0e0e",
+                    "primary": "#ffffff",
+                    "inverse-surface": "#e5e2e1",
+                    "error-container": "#93000a",
+                    "primary-container": "#c3f400",
+                    "on-secondary-container": "#b7b5b4",
+                    "on-error-container": "#ffdad6",
+                    "inverse-primary": "#506600",
+                    "on-primary-container": "#556d00",
+                    "inverse-on-surface": "#313030",
+                    "error": "#ffb4ab",
+                    "on-secondary-fixed-variant": "#474746",
+                    "primary-fixed": "#c3f400",
+                    "surface-tint": "#abd600",
+                    "surface-container-high": "#2a2a2a",
+                    "secondary-fixed-dim": "#c8c6c5",
+                    "tertiary": "#ffffff",
+                    "on-primary": "#283500",
+                    "surface-bright": "#393939",
+                    "cyan-accent": "#00E5FF"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "48px",
+                    "margin-mobile": "20px",
+                    "xl": "64px",
+                    "gutter": "16px",
+                    "sm": "16px",
+                    "md": "24px",
+                    "lg": "40px",
+                    "base": "4px",
+                    "xs": "8px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Inter"],
+                    "headline-md": ["Montserrat"],
+                    "display-lg-mobile": ["Montserrat"],
+                    "label-bold": ["Inter"],
+                    "headline-sm": ["Montserrat"],
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "display-lg": ["Montserrat"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "label-bold": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "800"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #131313;
+            color: #e5e2e1;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .neon-glow {
+            box-shadow: 0 0 15px rgba(203, 244, 0, 0.3);
+        }
+        .cyan-glow {
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.2);
+        }
+        .bento-card {
+            background-color: #1c1b1b;
+            border: 1px solid #353534;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .bento-card:active {
+            transform: scale(0.98);
+            border-color: #abd600;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-body-md selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full z-50 bg-background flex items-center justify-between px-margin-mobile h-16">
+<button class="w-10 h-10 flex items-center justify-center rounded-full active:scale-95 transition-transform text-on-surface">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-sm text-headline-sm tracking-tight text-on-surface">About App</h1>
+<div class="w-10"></div> <!-- Spacer for centering -->
+</header>
+<main class="pt-24 pb-32 px-margin-mobile space-y-8 max-w-lg mx-auto">
+<!-- Brand & Logo Hero Section -->
+<section class="flex flex-col items-center text-center space-y-4 transition-all duration-700 opacity-0 translate-y-4">
+<div class="relative">
+<div class="w-24 h-24 rounded-full border-4 border-primary-fixed flex items-center justify-center neon-glow bg-surface-container-low overflow-hidden">
+<span class="material-symbols-outlined text-5xl text-primary-fixed" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<!-- Atmospheric background glow -->
+<div class="absolute -inset-4 bg-primary-fixed/10 blur-2xl rounded-full -z-10"></div>
+</div>
+<div class="space-y-1">
+<h2 class="font-headline-md text-headline-md text-primary-fixed tracking-tight">Calisthenics AI Coach</h2>
+<div class="inline-flex items-center px-3 py-1 rounded-full bg-surface-container-highest border border-outline-variant">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Version 1.0.0 (Build 2026.7)</span>
+</div>
+</div>
+<p class="font-label-bold text-label-bold text-cyan-accent uppercase tracking-widest opacity-80">
+                Powered by AI-Driven Fitness Analytics
+            </p>
+</section>
+<!-- Mission Card -->
+<section class="transition-all duration-700 opacity-0 translate-y-4">
+<div class="bento-card p-6 rounded-xl space-y-3 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-6xl text-primary-fixed">psychology</span>
+</div>
+<h3 class="font-label-bold text-label-bold text-primary-fixed uppercase">Our Mission</h3>
+<p class="font-body-lg text-body-lg text-on-surface leading-relaxed">
+                    Designed to elevate your physical training with real-time AI form feedback, nutrition tracking, and skill progression trees.
+                </p>
+</div>
+</section>
+<!-- Information List Items -->
+<section class="space-y-3 transition-all duration-700 opacity-0 translate-y-4">
+<!-- Credits -->
+<button class="w-full bento-card p-4 rounded-xl flex items-center justify-between group">
+<div class="flex items-center space-x-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-cyan-accent">
+<span class="material-symbols-outlined">code</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface">Designed &amp; Developed by Yagiz</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:translate-x-1 transition-transform">chevron_right</span>
+</button>
+<!-- Changelog -->
+<button class="w-full bento-card p-4 rounded-xl flex items-center justify-between group">
+<div class="flex items-center space-x-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary-fixed">
+<span class="material-symbols-outlined">history</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface">Release Notes &amp; Updates</span>
+</div>
+<div class="flex items-center space-x-2">
+<span class="bg-primary-fixed/20 text-primary-fixed px-2 py-0.5 rounded text-[10px] font-bold">v1.0.0</span>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:translate-x-1 transition-transform">chevron_right</span>
+</div>
+</button>
+<!-- Open Source -->
+<button class="w-full bento-card p-4 rounded-xl flex items-center justify-between group">
+<div class="flex items-center space-x-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">description</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface">Third-Party Software &amp; Licenses</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:translate-x-1 transition-transform">chevron_right</span>
+</button>
+<!-- Terms -->
+<button class="w-full bento-card p-4 rounded-xl flex items-center justify-between group">
+<div class="flex items-center space-x-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">gavel</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface">Terms &amp; Conditions</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:translate-x-1 transition-transform">chevron_right</span>
+</button>
+</section>
+<!-- Social & Community -->
+<section class="pt-8 space-y-8 flex flex-col items-center transition-all duration-700 opacity-0 translate-y-4">
+<div class="flex space-x-6">
+<a class="w-12 h-12 rounded-full bento-card flex items-center justify-center text-on-surface-variant hover:text-primary-fixed transition-colors active:scale-90" href="#">
+<svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.042-1.416-4.042-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"></path></svg>
+</a>
+<a class="w-12 h-12 rounded-full bento-card flex items-center justify-center text-on-surface-variant hover:text-cyan-accent transition-colors active:scale-90" href="#">
+<svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.84 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"></path></svg>
+</a>
+<a class="w-12 h-12 rounded-full bento-card flex items-center justify-center text-on-surface-variant hover:text-primary-fixed transition-colors active:scale-90" href="#">
+<svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg>
+</a>
+<a class="w-12 h-12 rounded-full bento-card flex items-center justify-center text-on-surface-variant hover:text-cyan-accent transition-colors active:scale-90" href="#">
+<svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2758-3.68-.2758-5.4876 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1971.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189z"></path></svg>
+</a>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant opacity-60">
+                © 2026 Calisthenics AI. All rights reserved.
+            </p>
+</section>
+</main>
+<!-- Bottom Navigation Bar (Contextual Check: Suppressed for Details/About screen per mandate) -->
+<!-- But following the "shared components" logic, if this were a top destination, it would be here.
+         As this is a sub-page/task-focused screen, we suppress it for maximum content focus. -->
+<script>
+        // Micro-interactions for button ripples
+        document.querySelectorAll('button, a').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                let ripple = document.createElement('div');
+                ripple.classList.add('ripple');
+                this.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+
+        // Simple scroll reveal
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-4');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            section.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-4');
+            observer.observe(section);
+        });
+    </script>
+<style>
+        .ripple {
+            position: absolute;
+            background: rgba(171, 214, 0, 0.2);
+            border-radius: 50%;
+            transform: scale(0);
+            animation: ripple-animation 0.6s linear;
+            pointer-events: none;
+        }
+
+        @keyframes ripple-animation {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+    </style>
+
+
+<nav class="fixed bottom-0 w-full z-50 bg-surface-container-low border-t border-outline-variant px-margin-mobile py-3 flex items-center justify-between">
+  <a href="#" class="flex flex-col items-center space-y-1 text-on-surface-variant">
+    <span class="material-symbols-outlined">home</span>
+    <span class="text-[10px] font-label-bold uppercase tracking-tighter">Home</span>
+  </a>
+  <a href="#" class="flex flex-col items-center space-y-1 text-on-surface-variant">
+    <span class="material-symbols-outlined">fitness_center</span>
+    <span class="text-[10px] font-label-bold uppercase tracking-tighter">Training</span>
+  </a>
+  <a href="#" class="flex flex-col items-center space-y-1 text-on-surface-variant">
+    <span class="material-symbols-outlined">insights</span>
+    <span class="text-[10px] font-label-bold uppercase tracking-tighter">Insights</span>
+  </a>
+  <a href="#" class="flex flex-col items-center space-y-1 text-on-surface-variant">
+    <span class="material-symbols-outlined">groups</span>
+    <span class="text-[10px] font-label-bold uppercase tracking-tighter">Social</span>
+  </a>
+  <a href="#" class="flex flex-col items-center space-y-1 text-primary-fixed">
+    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+    <span class="text-[10px] font-label-bold uppercase tracking-tighter">Profile</span>
+  </a>
+</nav></body></html>

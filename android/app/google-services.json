@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "536504542037",
+    "project_id": "surpass-2f2e4",
+    "storage_bucket": "surpass-2f2e4.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:536504542037:android:65c3b967e75197ec2005dc",
+        "android_client_info": {
+          "package_name": "com.example.surpass_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBt5Nxm5RG1Zz9DT2AA_YcBzcElgHfFfuQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

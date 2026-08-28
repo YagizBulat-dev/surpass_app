@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Performance Analytics - Body Stats</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&amp;family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            background-color: #131313;
+            color: #e5e2e1;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .neon-glow-green {
+            filter: drop-shadow(0 0 8px rgba(171, 214, 0, 0.4));
+        }
+        .neon-glow-cyan {
+            filter: drop-shadow(0 0 8px rgba(0, 229, 255, 0.4));
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .before-after-slider {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            outline: none;
+            margin: 0;
+            cursor: ew-resize;
+        }
+        .before-after-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 4px;
+            height: 400px;
+            background: #00E5FF;
+            box-shadow: 0 0 15px #00E5FF;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline": "#8e9379",
+                        "on-surface": "#e5e2e1",
+                        "surface-container-highest": "#353534",
+                        "tertiary": "#ffffff",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "primary-fixed-dim": "#abd600",
+                        "error-container": "#93000a",
+                        "surface-variant": "#353534",
+                        "on-secondary-container": "#b7b5b4",
+                        "on-primary-container": "#556d00",
+                        "on-error-container": "#ffdad6",
+                        "surface-container-low": "#1c1b1b",
+                        "secondary-fixed": "#e4e2e1",
+                        "inverse-on-surface": "#313030",
+                        "secondary": "#c8c6c5",
+                        "surface-container-high": "#2a2a2a",
+                        "error": "#ffb4ab",
+                        "surface-bright": "#393939",
+                        "primary": "#ffffff",
+                        "tertiary-fixed": "#e4e2e1",
+                        "primary-fixed": "#c3f400",
+                        "on-primary-fixed": "#161e00",
+                        "tertiary-fixed-dim": "#c8c6c6",
+                        "background": "#131313",
+                        "inverse-primary": "#506600",
+                        "on-secondary-fixed": "#1b1c1c",
+                        "on-error": "#690005",
+                        "on-background": "#e5e2e1",
+                        "on-tertiary-container": "#656464",
+                        "outline-variant": "#444933",
+                        "on-tertiary-fixed": "#1b1c1c",
+                        "secondary-container": "#474746",
+                        "surface-container": "#201f1f",
+                        "tertiary-container": "#e4e2e1",
+                        "inverse-surface": "#e5e2e1",
+                        "surface-container-lowest": "#0e0e0e",
+                        "surface-dim": "#131313",
+                        "on-tertiary": "#303030",
+                        "on-primary-fixed-variant": "#3c4d00",
+                        "on-surface-variant": "#c4c9ac",
+                        "surface": "#131313",
+                        "on-primary": "#283500",
+                        "on-tertiary-fixed-variant": "#474747",
+                        "on-secondary-fixed-variant": "#474746",
+                        "surface-tint": "#abd600",
+                        "primary-container": "#c3f400",
+                        "on-secondary": "#303030",
+                        "cyan-accent": "#00E5FF"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "md": "24px",
+                        "lg": "40px",
+                        "gutter": "16px",
+                        "xs": "8px",
+                        "sm": "16px",
+                        "xl": "64px",
+                        "margin-mobile": "20px",
+                        "margin-desktop": "48px"
+                    },
+                    "fontFamily": {
+                        "label-bold": ["Inter"],
+                        "display-lg": ["Montserrat"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Montserrat"],
+                        "headline-sm": ["Montserrat"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "display-lg-mobile": ["Montserrat"]
+                    },
+                    "fontSize": {
+                        "label-bold": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                        "display-lg": ["48px", {"lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "display-lg-mobile": ["36px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "800"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface select-none">
+<!-- Top AppBar -->
+<header class="fixed top-0 w-full z-50 bg-background flex justify-between items-center px-margin-mobile h-16">
+<div class="flex items-center gap-4">
+<button class="active:scale-95 duration-150 hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined text-primary-fixed-dim">arrow_back</span>
+</button>
+<h1 class="font-headline-sm text-headline-sm text-primary-fixed-dim">Body Analytics</h1>
+</div>
+<button class="active:scale-95 duration-150 hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined text-primary-fixed-dim">add</span>
+</button>
+</header>
+<main class="pt-20 pb-32 px-margin-mobile max-w-lg mx-auto space-y-8">
+<!-- Weight Progress Card -->
+<section class="space-y-4">
+<div class="flex justify-between items-end">
+<div>
+<p class="font-label-sm text-on-surface-variant uppercase tracking-wider">Current Weight</p>
+<h2 class="font-display-lg-mobile text-display-lg-mobile text-primary-fixed-dim">72.5<span class="text-headline-sm ml-1 text-on-surface">kg</span></h2>
+</div>
+<div class="bg-primary-container/10 border border-primary-container/20 px-3 py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-primary-fixed-dim" style="font-variation-settings: 'FILL' 1;">trending_down</span>
+<span class="font-label-sm text-primary-fixed-dim">-5.5kg Total</span>
+</div>
+</div>
+<div class="bg-surface-container-high border border-surface-container-highest rounded-xl p-6 relative overflow-hidden h-48 group">
+<div class="absolute inset-x-0 bottom-0 h-32 px-2">
+<!-- SVG Chart Logic -->
+<svg class="w-full h-full preserve-3d" preserveaspectratio="none" viewbox="0 0 100 40">
+<defs>
+<lineargradient id="chartGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#abd600" stop-opacity="0.3"></stop>
+<stop offset="100%" stop-color="#abd600" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<!-- Area Fill -->
+<path d="M0 5 Q 25 10, 50 25 T 100 35 L 100 40 L 0 40 Z" fill="url(#chartGradient)"></path>
+<!-- Line -->
+<path class="neon-glow-green" d="M0 5 Q 25 10, 50 25 T 100 35" fill="none" stroke="#abd600" stroke-width="1.5"></path>
+<!-- Glowing Marker -->
+<circle class="animate-pulse" cx="75" cy="30" fill="#abd600" r="1.5">
+<title>72.5 kg - Yesterday</title>
+</circle>
+</svg>
+</div>
+<!-- Tooltip Overlay -->
+<div class="absolute top-4 right-6 flex flex-col items-end">
+<span class="text-label-sm font-label-bold text-primary-fixed-dim neon-glow-green">72.5 kg</span>
+<span class="text-[10px] text-on-surface-variant">Yesterday</span>
+</div>
+<div class="absolute bottom-4 left-6 flex gap-8 text-[10px] text-on-surface-variant font-medium">
+<span>JAN 10</span>
+<span>JAN 25</span>
+<span>TODAY</span>
+</div>
+</div>
+</section>
+<!-- Biometric Grid -->
+<section class="grid grid-cols-2 gap-4">
+<!-- Body Fat -->
+<div class="bg-surface-container border border-surface-container-highest rounded-xl p-4 flex flex-col justify-between h-32">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-on-surface-variant">monitor_weight</span>
+<span class="bg-primary-container/20 text-primary-fixed-dim text-[10px] font-bold px-2 py-0.5 rounded-full">-1.5%</span>
+</div>
+<div>
+<p class="text-label-sm text-on-surface-variant">Body Fat</p>
+<p class="text-headline-sm font-headline-sm">14.2%</p>
+</div>
+</div>
+<!-- Muscle Mass -->
+<div class="bg-surface-container border border-surface-container-highest rounded-xl p-4 flex flex-col justify-between h-32">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-on-surface-variant">fitness_center</span>
+<span class="bg-primary-container/20 text-primary-fixed-dim text-[10px] font-bold px-2 py-0.5 rounded-full">+0.8 kg</span>
+</div>
+<div>
+<p class="text-label-sm text-on-surface-variant">Muscle Mass</p>
+<p class="text-headline-sm font-headline-sm">38.5 kg</p>
+</div>
+</div>
+<!-- Chest -->
+<div class="bg-surface-container border border-surface-container-highest rounded-xl p-4 flex flex-col justify-between h-32">
+<span class="material-symbols-outlined text-on-surface-variant">straighten</span>
+<div>
+<p class="text-label-sm text-on-surface-variant">Chest</p>
+<p class="text-headline-sm font-headline-sm">102 cm</p>
+</div>
+</div>
+<!-- Waist -->
+<div class="bg-surface-container border border-surface-container-highest rounded-xl p-4 flex flex-col justify-between h-32">
+<span class="material-symbols-outlined text-on-surface-variant">accessibility_new</span>
+<div>
+<p class="text-label-sm text-on-surface-variant">Waist</p>
+<p class="text-headline-sm font-headline-sm">81 cm</p>
+</div>
+</div>
+</section>
+<!-- Comparison Widget -->
+<section class="space-y-4">
+<h3 class="font-headline-sm text-headline-sm">Visual Progress</h3>
+<div class="relative bg-surface-container-high rounded-2xl overflow-hidden aspect-[4/5] border border-surface-container-highest">
+<!-- After Image (Always Behind) -->
+<div class="absolute inset-0 bg-cover bg-center" data-alt="A muscular athlete posing in a high-performance gym, professional moody lighting with neon cyan accents, showcasing lean body definition. High-contrast photography style." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA8JdrFuJ-Iu5HE7_FytValnf7O4m2rYU-wSWyqWg4EDFt08t4iUud-oLY75GzZ4o1HtkcA_n-bfnc6nAu2Pv2KLF_wQ94eEOdZYmzQUKCCS6LA_ujF_9VHIZ9KDf-2pi0slaaOzbgP094IjrK2txvsaUJi7wGypciBdPJQSMwQbR4an9Rc7BD29ASlmv9KAN5cKM_0BFb2Sz-iy65ZpmT7hMDWCwjhSD4Zf78UbYn_9xmMxTiy0X-byMXtRetR0CIFFwF4V613Fw')"></div>
+<!-- Before Image (Clipped) -->
+<div class="absolute inset-0 bg-cover bg-center transition-all duration-75" data-alt="The same athlete from a earlier date, standing in the same high-performance gym with moody lighting, showcasing slightly less muscle definition to illustrate 30 days of progress. Same photographic style." id="before-image" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAObxut-wGu-8IgU9x5Gw9AkTEcGLoMdNm2rznwT63A1-XxlkYlu4jP1noJwKWvwynaGvZH86dQ8_CeqjMPA7rAPdK_jSqXQA0ie6s9-LvKOEqGI3h_jgrfv51oOGfQwSCmFOrIcoYGcYkFpId2CXMDtM7hcqcfv9Sxe-DSCFZYZhTE6B7h80J8Tkbl-d6F8813vj0gIUutwy6rYH63oa0pQcsy8KgDQiOm_GeAQppItcJpZok3Qs5Mj4Tnjf5L4zJ92a2OCREiHg'); width: 50%;"></div>
+<!-- Labels -->
+<div class="absolute bottom-6 left-6 z-20 pointer-events-none">
+<span class="bg-background/80 backdrop-blur-md text-[10px] px-3 py-1 rounded-full border border-white/10">Day 1 (Jan 10)</span>
+</div>
+<div class="absolute bottom-6 right-6 z-20 pointer-events-none text-right">
+<span class="bg-cyan-accent/20 backdrop-blur-md text-cyan-accent text-[10px] px-3 py-1 rounded-full border border-cyan-accent/30 font-bold">Day 30 (Today)</span>
+</div>
+<!-- Range Slider -->
+<div class="absolute inset-0 z-30 flex items-center justify-center">
+<input class="before-after-slider" id="slider" max="100" min="0" type="range" value="50"/>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Shell -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface-container-lowest border-t border-surface-container-highest flex justify-around items-center h-20 px-4 pb-2"><button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors active:scale-90 duration-200">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors active:scale-90 duration-200">
+<span class="material-symbols-outlined">fitness_center</span>
+<span class="font-label-sm text-label-sm">Training</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:scale-90 duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">insights</span>
+<span class="font-label-sm text-label-sm">Insights</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors active:scale-90 duration-200">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-label-sm text-label-sm">Social</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors active:scale-90 duration-200">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</button></nav>
+<script>
+        // Micro-interaction for the before/after slider
+        const slider = document.getElementById('slider');
+        const beforeImg = document.getElementById('before-image');
+
+        slider.addEventListener('input', (e) => {
+            const val = e.target.value;
+            beforeImg.style.width = `${val}%`;
+        });
+
+        // Add visual feedback to interactive cards
+        document.querySelectorAll('.bg-surface-container').forEach(card => {
+            card.addEventListener('touchstart', () => {
+                card.classList.add('scale-[0.98]', 'bg-surface-container-high');
+            });
+            card.addEventListener('touchend', () => {
+                card.classList.remove('scale-[0.98]', 'bg-surface-container-high');
+            });
+        });
+    </script>
+<button class="fixed bottom-[100px] right-[20px] z-50 w-14 h-14 rounded-full bg-surface-container-highest border-2 border-[#CCFF00] flex items-center justify-center shadow-[0_0_15px_rgba(204,255,0,0.4)] animate-pulse active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[#CCFF00] text-3xl" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+</button></body></html>
