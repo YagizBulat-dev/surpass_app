@@ -135,6 +135,14 @@ class _TrainingProfileScreenState extends ConsumerState<TrainingProfileScreen>
     );
   }
 
+  void _handleBack() {
+    if (context.canPop()) {
+      context.pop();
+    } else {
+      context.go('/onboarding/biometrics');
+    }
+  }
+
   Widget _buildAppBar() {
     return Container(
       width: double.infinity,
@@ -149,7 +157,7 @@ class _TrainingProfileScreenState extends ConsumerState<TrainingProfileScreen>
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             IconButton(
-              onPressed: () => context.pop(),
+              onPressed: _handleBack,
               icon: const Icon(Icons.arrow_back, color: AppColors.primaryFixedDim),
             ),
             Text(
@@ -413,7 +421,7 @@ class _TrainingProfileScreenState extends ConsumerState<TrainingProfileScreen>
         child: Row(
           children: [
             GestureDetector(
-              onTap: () => context.pop(),
+              onTap: _handleBack,
               child: Row(
                 children: [
                   const Icon(Icons.chevron_left, color: AppColors.onSurfaceVariant),

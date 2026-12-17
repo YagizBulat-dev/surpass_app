@@ -193,6 +193,14 @@ class _UnlockGoalsScreenState extends ConsumerState<UnlockGoalsScreen>
     );
   }
 
+  void _handleBack() {
+    if (context.canPop()) {
+      context.pop();
+    } else {
+      context.go('/onboarding/training-profile');
+    }
+  }
+
   Widget _buildAppBar() {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.marginMobile, vertical: 12),
@@ -200,7 +208,7 @@ class _UnlockGoalsScreenState extends ConsumerState<UnlockGoalsScreen>
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           IconButton(
-            onPressed: () => context.pop(),
+            onPressed: _handleBack,
             icon: const Icon(Icons.arrow_back, color: AppColors.onSurface),
           ),
           Text(

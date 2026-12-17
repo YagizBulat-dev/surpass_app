@@ -9,6 +9,7 @@ import '../../../core/security/secure_storage_service.dart';
 import '../../../shared/models/user_model.dart';
 import '../../../shared/widgets/primary_button.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../auth/controllers/auth_controller.dart';
 
 class BiometricsScreen extends ConsumerStatefulWidget {
   const BiometricsScreen({super.key});
@@ -153,7 +154,14 @@ class _BiometricsScreenState extends ConsumerState<BiometricsScreen>
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           IconButton(
-            onPressed: () => context.pop(),
+            onPressed: () async {
+              if (context.canPop()) {
+                context.pop();
+                return;
+              }
+              await ref.read(authControllerProvider.notifier).signOut();
+              if (mounted) context.go('/login');
+            },
             icon: const Icon(Icons.arrow_back, color: AppColors.primaryFixed),
           ),
           Text(

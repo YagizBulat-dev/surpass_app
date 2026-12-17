@@ -6,8 +6,11 @@ import 'package:go_router/go_router.dart';
 import '../../features/auth/controllers/auth_controller.dart';
 import '../../features/auth/presentation/login_screen.dart';
 import '../../features/auth/presentation/signup_screen.dart';
+import '../../features/onboarding/presentation/biometrics_screen.dart';
 import '../../features/onboarding/presentation/edit_biometrics_screen.dart';
 import '../../features/onboarding/presentation/edit_training_profile_screen.dart';
+import '../../features/onboarding/presentation/training_profile_screen.dart';
+import '../../features/onboarding/presentation/unlock_goals_screen.dart';
 import '../../features/dashboard/presentation/dashboard_screen.dart';
 import '../../features/nutrition/presentation/nutrition_screen.dart';
 import '../../features/nutrition/presentation/food_scanner_screen.dart';
@@ -55,15 +58,16 @@ final goRouterProvider = Provider<GoRouter>((ref) {
     debugLogDiagnostics: false,
     redirect: (context, state) {
       final authState = ref.read(authControllerProvider);
-      final isLoggedIn = authState.valueOrNull != null;
-      final isAuthRoute = state.matchedLocation == '/login' ||
-          state.matchedLocation == '/signup';
+      final user = authState.valueOrNull;
+      final isLoggedIn = user != null;
+      final location = state.matchedLocation;
+      final isAuthRoute = location == '/login' || location == '/signup';
 
       if (!isLoggedIn && !isAuthRoute) {
         return '/login';
       }
       if (isLoggedIn && isAuthRoute) {
-        return '/dashboard';
+        return user.isProfileCompleted ? '/dashboard' : '/onboarding/biometrics';
       }
       return null;
     },
@@ -75,6 +79,18 @@ final goRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/signup',
         builder: (context, state) => const SignUpScreen(),
+      ),
+      GoRoute(
+        path: '/onboarding/biometrics',
+        builder: (context, state) => const BiometricsScreen(),
+      ),
+      GoRoute(
+        path: '/onboarding/training-profile',
+        builder: (context, state) => const TrainingProfileScreen(),
+      ),
+      GoRoute(
+        path: '/onboarding/unlock-goals',
+        builder: (context, state) => const UnlockGoalsScreen(),
       ),
       ShellRoute(
         builder: (context, state, child) => MainShell(child: child),

@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/typography.dart';
 import '../../../core/constants/spacing.dart';
+import '../../../core/security/secure_storage_service.dart';
 import '../../../core/utils/validators.dart';
 import '../../../features/auth/controllers/auth_controller.dart';
 import '../../../shared/models/user_model.dart';
@@ -136,7 +137,14 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
     try {
       await authController.devLogin();
-      if (mounted) context.go('/dashboard');
+      if (!mounted) return;
+      final onboardingDone =
+          await SecureStorageService().read(
+            SecureStorageService.onboardingComplete,
+          ) ==
+          'true';
+      if (!mounted) return;
+      context.go(onboardingDone ? '/dashboard' : '/onboarding/biometrics');
     } catch (e) {
       if (mounted) {
         messenger.showSnackBar(
@@ -191,7 +199,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           email: _emailController.text.trim(),
           password: _passwordController.text,
         );
-        if (mounted) context.go('/dashboard');
+        if (!mounted) return;
+        final isProfileCompleted =
+            ref.read(authControllerProvider).valueOrNull?.isProfileCompleted ==
+            true;
+        context.go(
+          isProfileCompleted ? '/dashboard' : '/onboarding/biometrics',
+        );
       } else {
         if (!_formKey.currentState!.validate()) return;
         if (_isUsernameTaken || _isCheckingUsername) return;

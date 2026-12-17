@@ -39,7 +39,7 @@ Surpass, yapay zeka koçlu bir Flutter fitness, beslenme ve takip uygulamasıdı
 | Ölçüm | `profile/presentation/measurement_screen.dart` | `/measurement` |
 | Ayarlar | `settings/presentation/settings_screen.dart` | `/settings` |
 | Gizlilik / Yardım / Hakkında | `settings/presentation/privacy_policy_screen.dart`, `help_support_screen.dart`, `about_app_screen.dart` | `/privacy-policy`, `/help-support`, `/about-app` |
-| Onboarding (biyometrik, antrenman profili, hedefler) | `onboarding/presentation/*` | (düzenleme rotaları: `/edit-biometrics`, `/edit-training-profile`; ilk kurulum ekranları rotaya bağlı değil) |
+| Onboarding (biyometrik, antrenman profili, hedefler) | `onboarding/presentation/*` | `/onboarding/biometrics` → `/onboarding/training-profile` → `/onboarding/unlock-goals` (düzenleme rotaları: `/edit-biometrics`, `/edit-training-profile`) |
 
 ## Mimari
 
@@ -110,11 +110,11 @@ flutter analyze
 flutter test
 ```
 
-`test/widget_test.dart` yalnızca yer tutucu bir duman testidir (`1 + 1 == 2`); anlamlı bir otomatik test kapsamı henüz yoktur.
+Birim testleri: `test/body_composition_calculator_test.dart` (US Navy vücut yağı, sınıflandırma, yağ/yavan kütle, Mifflin-St Jeor TDEE), `test/met_calculator_test.dart` (MET kalori hesabı, 50–1200 kcal kırpma, zorluk etiketleri) ve `test/validators_test.dart` (e-posta, şifre, onay, kullanıcı adı, zorunlu alan ve sayı aralığı doğrulayıcıları).
 
 ## Bilinen Eksikler / Notlar
 
 - **AI anahtarı istemcide:** `OPENROUTER_API_KEY` istemci derlemesine gömülür; üretimde Cloud Functions proxy (bkz. BillFlow) veya benzeri bir sunucu tarafı kullanılmalıdır.
-- **Onboarding ekranları:** `BiometricsScreen`, `TrainingProfileScreen`, `UnlockGoalsScreen` kayıtlı değil; giriş sonrası doğrudan `/dashboard` açılır.
-- **Test kapsamı:** yalnızca yer tutucu test vardır.
+- **Onboarding akışı:** Giriş (normal veya dev) sonrası `UserModel.isProfileCompleted` (dev girişte `onboarding_complete` yerel bayrağı) `false` ise kullanıcı `/onboarding/biometrics` → `/onboarding/training-profile` → `/onboarding/unlock-goals` akışına yönlendirilir; hedefler ekranı `isProfileCompleted: true` yazıp `/ai-coach?fromOnboarding=true` ekranına geçer. Giriş yapmış kullanıcı `/login` veya `/signup`'a gelirse profili tamamlandıysa `/dashboard`'a, değilse onboarding'e yönlendirilir. Onboarding geri düğmeleri geri gidilecek rota yoksa önceki adıma (ilk adımda çıkış yapıp `/login`'e) döner.
 - **`API_BASE_URL`:** varsayılan `api.surpass.fitness` adresine ait backend kodu bu repoda değildir.
+- **Statik analiz:** `flutter analyze` sıfır hata ile tamamlanır; ancak repoda önceden var olan kullanılmayan import/alan uyarıları ve `flutter/material` yerine `material_ui` önerileri (Flutter 3.47+) bilgi düzeyinde raporlanır.
